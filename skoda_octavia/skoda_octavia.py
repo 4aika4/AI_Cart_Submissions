@@ -35,7 +35,7 @@ def default_weights() -> np.ndarray:
     return W
 
 
-class MozekSit:
+class skoda_octavia:
     def __init__(self) -> None:
         self.score = 0.0
         self.x = self.y = self.speed = 0.0
@@ -50,7 +50,7 @@ class MozekSit:
         self.U = 0.3 * np.random.randn(N_HIDDEN, N_FEATURES)
         self.V = np.zeros((N_ACTIONS, N_HIDDEN))
         self.sigma = 0.05
-        self.NAME = "MozekSit"
+        self.NAME = "skoda_octavia"
         self.store()
 
     def decide(self, data: Sequence[float]) -> np.ndarray:
@@ -65,7 +65,7 @@ class MozekSit:
         for key in ("W", "U", "V"):
             value = getattr(self, key)
             setattr(self, key, value + self.sigma * np.random.randn(*value.shape))
-        self.NAME = "MozekSit_" + "".join(random.choices(string.ascii_letters + string.digits, k=4))
+        self.NAME = "skoda_octavia_" + "".join(random.choices(string.ascii_letters + string.digits, k=4))
         self.store()
 
     def store(self) -> None:
@@ -107,9 +107,9 @@ class MozekSit:
 
 
 if __name__ == "__main__":
-    brain = MozekSit()
+    brain = skoda_octavia()
     brain.V += 0.1
-    other = MozekSit()
+    other = skoda_octavia()
     other.set_parameters(brain.get_parameters())
     for i in range(3):
         rays = [float(i)] * N_RAYS
